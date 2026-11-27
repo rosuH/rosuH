@@ -72,3 +72,12 @@ I care about software that treats attention as finite: fast paths, quiet interfa
 [Home](https://rosuh.me) · [Blog](https://blog.rosuh.me) · [X](https://x.com/rosu_h) · [Email](mailto:hi@rosuh.me)
 <br />
 <sub>rosuh.me is a new interactive homepage (June 2026) — canvas, custom cursor, per-row effects.</sub>
+
+<p align="center">
+  <a href="https://github.com/rosuH/github-stats">
+    <img src="https://github.com/rosuH/github-stats/blob/generated/overview.svg#gh-dark-mode-only" alt="GitHub overview stats" />
+    <img src="https://github.com/rosuH/github-stats/blob/generated/languages.svg#gh-dark-mode-only" alt="GitHub languages stats" />
+    <img src="https://github.com/rosuH/github-stats/blob/generated/overview.svg#gh-light-mode-only" alt="GitHub overview stats" />
+    <img src="https://github.com/rosuH/github-stats/blob/generated/languages.svg#gh-light-mode-only" alt="GitHub languages stats" />
+  </a>
+</p>
