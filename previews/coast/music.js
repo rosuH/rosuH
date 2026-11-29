@@ -5,58 +5,60 @@ export const TRACK = {
   isrc: 'USUAN1700069',
 };
 
-const KEY = 'rosu-coast-music';
 export const VOLUME = .4;
+const GESTURES = ['pointerdown', 'keydown', 'touchend'];
 
-export function readPrefs(storage) {
-  try {
-    const saved = JSON.parse(storage?.getItem(KEY) ?? 'null') ?? {};
-    return { paused: saved.paused === true };
-  } catch {
-    return { paused: false };
-  }
-}
-
-export function writePrefs(storage, prefs) {
-  try { storage?.setItem(KEY, JSON.stringify(prefs)); } catch {}
-}
-
-// 右上角只有一个喇叭图标：有声波表示正在播放，带叉表示已暂停。
-export function musicPlayer({ audio, button, status, storage }) {
-  const prefs = readPrefs(storage);
+// 默认播放。浏览器拦截有声自动播放时，页面上第一次点按、拖动或按键就开始播放；
+// 喇叭图标只负责暂停和恢复，暂停不跨访问保留。
+export function musicPlayer({ audio, button, status, root }) {
   audio.loop = true;
   audio.src = TRACK.src;
   audio.volume = VOLUME;
+  let waiting = false;
 
   function render() {
     const playing = !audio.paused;
-    const action = playing ? 'Pause music' : 'Play music';
     button.setAttribute('aria-pressed', String(playing));
-    button.title = action;
+    button.title = playing ? 'Pause music' : 'Play music';
   }
 
-  async function start(byHand) {
-    if (byHand) { prefs.paused = false; writePrefs(storage, prefs); }
+  function listen(on) {
+    waiting = on;
+    for (const type of GESTURES) root[on ? 'addEventListener' : 'removeEventListener'](type, unlock, true);
+  }
+
+  function unlock(event) {
+    if (!waiting) return;
+    // 点在喇叭上时交给它自己的 click，否则这里刚开始播放，click 又会暂停。
+    if (event?.target && typeof event.target.closest === 'function' && event.target.closest('#music')) return;
+    start();
+  }
+
+  async function start() {
     status.textContent = '';
     try {
       await audio.play();
+      if (waiting) listen(false);
     } catch (error) {
-      if (error?.name === 'AbortError') return;
-      status.textContent = error?.name === 'NotAllowedError' ? 'Autoplay was blocked. Use the speaker button to play music.' : 'Music could not be played.';
+      if (error?.name === 'NotAllowedError') {
+        if (!waiting) listen(true);
+        status.textContent = 'Music will start on your first click or key press.';
+      } else if (error?.name !== 'AbortError') {
+        status.textContent = 'Music could not be played.';
+      }
     }
     render();
   }
 
   function pause() {
-    prefs.paused = true;
-    writePrefs(storage, prefs);
+    if (waiting) listen(false);
     audio.pause();
   }
 
-  button.addEventListener('click', () => (audio.paused ? start(true) : pause()));
+  button.addEventListener('click', () => (audio.paused ? start() : pause()));
   for (const type of ['play', 'pause', 'playing']) audio.addEventListener(type, render);
 
   render();
-  if (!prefs.paused) start(false);
-  return { start, pause, prefs };
+  start();
+  return { start, pause };
 }

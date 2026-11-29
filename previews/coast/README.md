@@ -13,7 +13,7 @@
 
 午后水彩版使用同一个首页和机位。打开 http://127.0.0.1:4332/?style=watercolor 可预览；不带参数的地址保留原版。天空由上列 CC0 全景重新着色，纸纹和颜料纹理为本地生成。
 
-水彩版右上角、明暗切换左边是背景音乐的像素喇叭图标：带声波表示正在播放，带叉表示已暂停。曲目是 Kevin MacLeod 的 [Bossa Antigua](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700069)（CC BY 4.0），完整录音 2 分钟，循环播放，首尾加了淡入淡出以便衔接，音量固定 40%。打开页面时尝试自动播放；浏览器拦截时点喇叭开始。暂停状态记在本机浏览器里，下次打开沿用。换曲只需改 `music.js` 的 `TRACK` 和页脚署名。
+水彩版右上角、明暗切换左边是背景音乐的像素喇叭图标：带声波表示正在播放，带叉表示已暂停。曲目是 Kevin MacLeod 的 [Bossa Antigua](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700069)（CC BY 4.0），完整录音 2 分钟，循环播放，首尾加了淡入淡出以便衔接，音量固定 40%。默认播放：打开页面时直接播放；浏览器拦截有声自动播放时，页面上第一次点按、拖动或按键就开始。点喇叭可以暂停，暂停只在本次打开期间有效。换曲只需改 `music.js` 的 `TRACK` 和页脚署名。
 
 带 `listen` 参数的地址（如 `?style=watercolor&listen=bossa`）仍是三首 45 秒节选的试听面板，不加载背景音乐。
 

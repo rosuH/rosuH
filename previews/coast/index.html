@@ -29,9 +29,7 @@
     const $ = selector => document.querySelector(selector);
     $('#music').hidden = false;
     $('.music-credit').hidden = false;
-    let storage = null;
-    try { storage = localStorage; } catch {}
-    musicPlayer({ audio: $('#music-audio'), button: $('#music'), status: $('#music-status'), storage });
+    musicPlayer({ audio: $('#music-audio'), button: $('#music'), status: $('#music-status'), root: document });
   }
 </script>
 <div class="camera-tools" lang="zh-CN">
