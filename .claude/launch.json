@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "coast-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-c", "import functools,http.server as s\nclass H(s.SimpleHTTPRequestHandler):\n  def end_headers(self):\n    self.send_header('Cache-Control','no-store');super().end_headers()\ns.ThreadingHTTPServer(('127.0.0.1',4347),functools.partial(H,directory='previews')).serve_forever()"],
+      "port": 4347
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+@font-face {font-family:Plex;src:url('./assets/plex-400.woff2');font-weight:400;font-display:swap;}
+@font-face {font-family:Plex;src:url('./assets/plex-500.woff2');font-weight:500;font-display:swap;}
+.rosu-site {
+  --rosu-paper: #e9e7e0;
+  --rosu-ink: #17181b;
+  --rosu-ink-muted: rgba(23, 24, 27, 0.48);
+  --rosu-ink-soft: rgba(23, 24, 27, 0.66);
+  --rosu-ink-faint: rgba(23, 24, 27, 0.4);
+  --rosu-ink-year: rgba(23, 24, 27, 0.45);
+  --rosu-ink-desc: rgba(23, 24, 27, 0.55);
+  --rosu-rule: rgba(23, 24, 27, 0.16);
+  --rosu-rule-row: rgba(23, 24, 27, 0.14);
+  --rosu-rule-footer: rgba(23, 24, 27, 0.12);
+  --rosu-hover-wash: rgba(23, 24, 27, 0.02);
+  --rosu-accent-now: #2e3e86;
+  --rosu-control-bg: color-mix(in srgb, var(--rosu-paper) 88%, white);
+  --rosu-control-fg: rgba(23, 24, 27, 0.55);
+  --rosu-control-shadow: 0 8px 28px rgba(23, 24, 27, 0.08);
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--rosu-paper);
+  color: var(--rosu-ink);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Intentional theme toggle fade (flagged by ModeToggle) */
+html.theme-animating .rosu-site {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+html.theme-animating .rosu-site .rosu-kicker,
+html.theme-animating .rosu-site .rosu-lede,
+html.theme-animating .rosu-site .section-label,
+html.theme-animating .rosu-site .year,
+html.theme-animating .rosu-site .org,
+html.theme-animating .rosu-site .desc,
+html.theme-animating .rosu-site .rosu-footer span {
+  transition: color 0.4s ease;
+}
+html.theme-animating .rosu-site .row-list,
+html.theme-animating .rosu-site .row,
+html.theme-animating .rosu-site .rosu-footer {
+  transition: border-color 0.4s ease, background-color 0.4s ease;
+}
+html.theme-animating .rosu-site .rosu-theme-toggle__btn {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.2s cubic-bezier(0.34, 0, 0.18, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-animating .rosu-site,
+  html.theme-animating .rosu-site .rosu-kicker,
+  html.theme-animating .rosu-site .rosu-lede,
+  html.theme-animating .rosu-site .section-label,
+  html.theme-animating .rosu-site .year,
+  html.theme-animating .rosu-site .org,
+  html.theme-animating .rosu-site .desc,
+  html.theme-animating .rosu-site .rosu-footer span,
+  html.theme-animating .rosu-site .row-list,
+  html.theme-animating .rosu-site .row,
+  html.theme-animating .rosu-site .rosu-footer,
+  html.theme-animating .rosu-site .rosu-theme-toggle__btn {
+    transition: none;
+  }
+}
+
+html.dark .rosu-site {
+  --rosu-paper: oklch(0.18 0.008 252);
+  --rosu-ink: oklch(0.94 0.01 95);
+  --rosu-ink-muted: oklch(0.94 0.01 95 / 0.48);
+  --rosu-ink-soft: oklch(0.94 0.01 95 / 0.66);
+  --rosu-ink-faint: oklch(0.94 0.01 95 / 0.4);
+  --rosu-ink-year: oklch(0.94 0.01 95 / 0.45);
+  --rosu-ink-desc: oklch(0.94 0.01 95 / 0.55);
+  --rosu-rule: oklch(0.94 0.01 95 / 0.14);
+  --rosu-rule-row: oklch(0.94 0.01 95 / 0.12);
+  --rosu-rule-footer: oklch(0.94 0.01 95 / 0.1);
+  --rosu-hover-wash: oklch(1 0 0 / 0.03);
+  --rosu-accent-now: oklch(0.72 0.09 250);
+  --rosu-control-bg: oklch(0.24 0.01 252);
+  --rosu-control-fg: oklch(0.94 0.01 95 / 0.7);
+  --rosu-control-shadow: 0 10px 32px oklch(0 0 0 / 0.35);
+}
+
+.rosu-site ::selection {
+  background: var(--rosu-ink);
+  color: var(--rosu-paper);
+}
+.rosu-site a { color: inherit; text-decoration: none; }
+
+/* Fixed theme toggle (home has no dock navbar) */
+.rosu-site .rosu-theme-toggle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 50;
+  pointer-events: auto;
+}
+.rosu-site .rosu-theme-toggle__btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rosu-control-fg);
+  box-shadow: none;
+  text-decoration: none;
+  opacity: 1;
+  /* No color transition on the control itself — avoids icon wash/flash during theme swap */
+  transition: transform 0.2s cubic-bezier(0.34, 0, 0.18, 1);
+}
+.rosu-site .rosu-theme-toggle__btn:hover {
+  color: var(--rosu-ink);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.rosu-site .rosu-theme-toggle__btn:active {
+  transform: translateY(0);
+}
+.rosu-site .rosu-theme-toggle__btn svg {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+  /* Icon motion only; color inherits instantly with theme tokens */
+  transition: transform 0.2s ease-out;
+}
+
+.rosu-site .rosu-kicker {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: var(--rosu-ink-muted);
+}
+.rosu-site .rosu-lede {
+  max-width: 52ch;
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.7;
+  color: var(--rosu-ink-soft);
+  margin: 34px 0 0;
+}
+.rosu-site .rosu-footer {
+  padding: 6vh 0 14vh;
+  border-top: 1px solid var(--rosu-rule-footer);
+  margin-top: 2vh;
+}
+.rosu-site .rosu-footer span {
+  color: var(--rosu-ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+/* section heading */
+.rosu-site .section-label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--rosu-ink-muted);
+  padding: 0 14px 10px;
+}
+
+/* list shell: top + bottom rules so the block reads as one unit */
+.rosu-site .row-list {
+  border-top: 1px solid var(--rosu-rule);
+  border-bottom: 1px solid var(--rosu-rule);
+}
+
+.rosu-site .row {
+  position: relative;
+  display: grid;
+  /* 3 tracks only: year | body | icon */
+  grid-template-columns: 74px 1fr auto;
+  align-items: baseline;
+  gap: 18px;
+  padding: 17px 14px;
+  border-top: 1px solid var(--rosu-rule-row);
+  transition: background 0.25s, padding 0.25s;
+  /* --hold: 0..1, driven by JS (progress before canvas FX) */
+  --hold: 0;
+}
+.rosu-site .row-list > .row:first-child {
+  border-top: 0;
+}
+.rosu-site .row:hover {
+  /* Light wash only — the real hover feedback is the L→R fill (::after) */
+  background: var(--rosu-hover-wash);
+  padding-left: 22px;
+}
+.rosu-site .row:hover .row-icon {
+  opacity: 1;
+  transform: translateX(0);
+}
+.rosu-site .row:hover .org {
+  color: var(--accent, #2e3e86);
+}
+.rosu-site .year,
+.rosu-site .row-body,
+.rosu-site .row-icon {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hold progress: full item background wipe L→R via --hold (0→1 over 500ms) */
+.rosu-site .row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent, #2e3e86) 18%, transparent);
+  transform: scaleX(var(--hold));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.rosu-site .row--static {
+  cursor: default;
+}
+.rosu-site .row--static:hover {
+  padding-left: 14px;
+  background: transparent;
+}
+
+/* year column */
+.rosu-site .year {
+  grid-column: 1;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--rosu-ink-year);
+  line-height: 1.3;
+}
+.rosu-site .year--now {
+  color: var(--rosu-accent-now);
+}
+
+/* title + description stacked in the middle track */
+.rosu-site .row-body {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.rosu-site .org {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--rosu-ink);
+}
+.rosu-site .desc {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--rosu-ink-desc);
+}
+
+/* Right-side icon: hidden until row hover */
+.rosu-site .row-icon {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--accent, #2e3e86);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.rosu-site .row-icon svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .rosu-site .row {
+    grid-template-columns: 64px 1fr auto;
+    gap: 12px;
+    padding: 16px 10px;
+  }
+  .rosu-site .org { font-size: 16px; }
+  .rosu-site .desc { font-size: 12.5px; }
+  .rosu-site .row-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Focus blur: only after hold completes (fxon set by JS at 500ms) */
+* { box-sizing:border-box; }
+body { margin:0; --font-plex-mono:Plex; }
+button { appearance:none; border:0; font:inherit; cursor:pointer; }
+#coast,.veil { position:fixed; inset:0; width:100%; height:100%; }
+#coast { display:block; background:#c8d9de; cursor:grab; }
+#coast:active { cursor:grabbing; }
+.veil { pointer-events:none; background:linear-gradient(90deg,rgba(243,244,235,.63) 0%,rgba(242,242,232,.82) 24%,rgba(244,244,235,.63) 43%,rgba(244,244,233,.14) 64%,transparent 77%); }
+.rosu-site { --rosu-ink-muted:#3c4647; --rosu-ink-soft:#263137; --rosu-ink-year:#374443; --rosu-ink-desc:#33403d; --rosu-ink-faint:#394341; }
+main { pointer-events:none; }
+main a { pointer-events:auto; }
+.rosu-site .rosu-theme-toggle__btn { display:grid;place-items:center; background:#f1f3e8b8; }
+.rosu-theme-toggle__btn span { display:grid;place-items:center; }
+.rosu-theme-toggle__btn span:last-child:not(:first-child),.rosu-theme-toggle__btn svg:first-child { display:none; }
+.dark .rosu-theme-toggle__btn svg:first-child { display:block; }
+.dark .rosu-theme-toggle__btn svg:last-child { display:none; }
+.dark #coast { filter:brightness(.56) saturate(.76); }
+.dark .veil { background:linear-gradient(90deg,#122025c7 5%,#102025dc 29%,#122025a8 45%,transparent 79%); }
+.dark .rosu-site { --rosu-ink-desc:#d7ded8; --rosu-ink-year:#d7ded8; --rosu-ink-muted:#dce2de; --rosu-ink-soft:#f0f2eb; }
+.camera-tools { position:fixed; z-index:55; bottom:max(16px,env(safe-area-inset-bottom));right:16px;display:flex;gap:1px;padding:2px;background:#f0f2e9df;border-radius:24px;box-shadow:0 2px 12px #11262624; }
+.camera-tools button { background:transparent;border-radius:24px;min-height:40px;padding:0 14px;color:#253a38;font:12px system-ui; }
+.camera-tools button:hover { background:#d4dfd5; }
+.scene-only :is(main,.veil) { visibility:hidden; }
+#status { position:fixed; top:0;left:0;z-index:60;background:white;color:#222;padding:8px; }
+@media(max-width:650px){ .veil {background:linear-gradient(90deg,#f1f3e9dd,#f2f2e9b8 55%,#eef4e948 92%);} }
+/* Leave the warm shadow visible beneath the work list. */
+.watercolor .veil {background:linear-gradient(90deg,#fff4d766 0%,#fff4df7a 25%,#fff6dd46 45%,transparent 72%);}
+.dark .watercolor .veil {background:linear-gradient(90deg,#172326bc 0%,#172326c9 27%,#1723268a 48%,transparent 80%);}
+@media(max-width:650px) {
+  .watercolor .veil {background:linear-gradient(90deg,#fff3dcab,#fff5de91 62%,#fff5de22);}
+  .dark .watercolor .veil {background:linear-gradient(90deg,#172326cb,#172326ac 62%,#17232660);}
+}
+
+#audition { position:fixed; z-index:56; left:16px; bottom:max(16px,env(safe-area-inset-bottom)); width:max-content; max-width:calc(100vw - 32px); padding:10px 14px; border:1px solid #536b6329; border-radius:16px; background:#f5f3e8f2; color:#263a36; box-shadow:0 2px 12px #11262621; font:13px/1.4 system-ui,sans-serif; }
+#audition summary { cursor:pointer; font-weight:600; }
+#audition select { width:100%; margin:9px 0 5px; padding:5px; border:1px solid #83958b75; border-radius:6px; background:#fffdf4; color:inherit; font:inherit; }
+#audition audio { display:block; width:260px; max-width:100%; height:36px; }
+#audition small { display:block; margin-top:6px; color:#4a5c55; }
+#audition small:empty { display:none; }
+#audition a { color:inherit; text-decoration:underline; }
+@media(max-width:520px){#audition {bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px);}}
+
+/* 常规水彩首页的背景音乐：右上角像素喇叭，与明暗切换同一风格。 */
+.rosu-site .rosu-theme-toggle { display:flex; gap:6px; }
+.rosu-site .rosu-music-btn { display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:999px; background:#f1f3e8b8; color:var(--rosu-control-fg); transition:transform .2s cubic-bezier(.34,0,.18,1); }
+.rosu-site .rosu-music-btn[hidden] { display:none; }
+.rosu-site .rosu-music-btn:hover { color:var(--rosu-ink); transform:translateY(-1px); }
+.rosu-site .rosu-music-btn:active { transform:translateY(0); }
+.rosu-music-btn svg { width:16px; height:16px; image-rendering:pixelated; }
+.rosu-music-btn[aria-pressed="false"] .icon-on, .rosu-music-btn[aria-pressed="true"] .icon-off { display:none; }
+html.theme-animating .rosu-site .rosu-music-btn { transition:background-color .4s ease, color .4s ease, transform .2s cubic-bezier(.34,0,.18,1); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.rosu-site .rosu-footer .music-credit:not([hidden]) { display:block; margin-top:8px; }
+.rosu-footer .music-credit a { border-bottom:1px solid color-mix(in srgb, currentColor 28%, transparent); }

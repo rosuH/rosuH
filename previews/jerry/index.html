@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerry · 独立模型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#342b23;background:#f2ede3;font:14px system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;top:clamp(18px,4vw,42px);left:clamp(18px,4vw,52px);pointer-events:none}
+h1{font:italic 600 clamp(32px,4.8vw,58px)/1 Georgia,serif;letter-spacing:-.065em;margin:0}
+header p{margin:8px 0;letter-spacing:.12em;font-size:12px}nav{position:fixed;bottom:clamp(16px,4vh,34px);left:50%;transform:translateX(-50%);display:flex;padding:4px;gap:2px;border:1px solid #56483233;border-radius:30px;background:#faf6eee6}
+button{border:none;background:transparent;color:inherit;white-space:nowrap;padding:10px 14px;border-radius:20px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#44392f;color:#fff8ec}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #995b30;outline-offset:1px}
+details{position:fixed;right:clamp(14px,3.5vw,42px);top:clamp(20px,4vw,42px);max-width:230px;font-size:13px;text-align:right}details[open]{background:#faf6efed;padding:10px 14px;border-radius:8px}summary{cursor:pointer}a{color:inherit;text-underline-offset:3px}details a{display:block;margin-top:10px}
+#note{position:fixed;bottom:calc(clamp(16px,4vh,34px) + 49px);width:100%;text-align:center;pointer-events:none;font-size:12px;color:#61574a}#status{position:fixed;top:50%;width:100%;text-align:center}
+@media(max-width:440px){button{padding:9px 11px}}
+</style>
+<script type="importmap">{"imports":{"three":"../coast/node_modules/three/build/three.module.js"}}</script>
+<body><canvas aria-label="Jerry 三维模型，可以拖动旋转并缩放" tabindex="0"></canvas>
+<header><h1>Jerry</h1><p>浴巾上的午后</p></header>
+<details><summary>参考与模型</summary><a href="https://www.cartoonbrew.com/old-brew/friday-morning-inspiration-mgm-model-sheet-1507.html" target="_blank" rel="noreferrer">MGM 动作与表情设定稿 ↗</a><a href="https://tomjerry1975.neocities.org/tj1975layout_sheets" target="_blank" rel="noreferrer">Hanna-Barbera 角色设定稿 ↗</a><a href="./sunbathing.glb" download>下载 GLB 模型 ↓</a></details>
+<p id="status" role="status">正在加载模型…</p><p id="note">拖动旋转 · 滚轮或双指缩放</p>
+<nav aria-label="查看角度"><button data-yaw="0">脚边</button><button data-yaw="55">参考角度</button><button data-yaw="90">低侧面</button><button data-yaw="180">头顶</button></nav>
+<script type="module" src="./viewer.js"></script></body></html>
